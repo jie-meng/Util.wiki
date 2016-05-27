@@ -6,7 +6,7 @@ This wiki is intended to provide detail technical explanation, and tutorials.
 
 ## Contents ##
 
-- [any type]()
+- [any type](Any-Type)
 - [typeinfo]()
 - [lexicalcast]()
 - [string extension]()
