@@ -1,6 +1,6 @@
 # Classes #
 
-## Any ##
+### Any ###
 
 The class util::any describes a type-safe container for single values of any type. 
 
