@@ -10,4 +10,4 @@ util::TaskObjTimer needs an object which has a run() method.
 
 ### TaskFuncTimer ###
 
-util::TaskFuncTimer needs a function <void ()>.
+util::TaskFuncTimer needs a function "UtilFunction<void ()>".
