@@ -6,10 +6,10 @@ This wiki is intended to provide detail technical explanation, and tutorials.
 
 ## Contents ##
 
+- [Base](Base)
 - [any type](Any-Type)
 - [typeinfo](Typeinfo)
 - [lexicalcast](Lexicalcast)
-- [string extension](String-Extension)
 - [filesystem](Filesystem)
 - [config file](Config-File)
 - [net](Net)
