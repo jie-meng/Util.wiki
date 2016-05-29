@@ -1,6 +1,6 @@
 This is the basic component of util library, all the other components based on this.
 
-You can choose to use the macros _MSVC_, _BOOST_, _CPP11_ based on your compiler.
+You can choose to use the macros _MSVC_, _BOOST_, _CPP11_ are based on your build environment.
 
 Except definitions and common data types, basic components still contain following parts:
 
