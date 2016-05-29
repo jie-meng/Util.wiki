@@ -1,4 +1,4 @@
-Platform independent Timer classes were provided in util::timer.
+Cross-platform Timer classes were provided in util::timer.
 
 # Classes #
 
