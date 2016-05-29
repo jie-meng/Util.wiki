@@ -1,3 +1,5 @@
+Platform independent Timer classes were provided in util::timer.
+
 # Classes #
 
 ### Timer ###
