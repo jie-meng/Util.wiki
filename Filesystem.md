@@ -1,1 +1,1 @@
-# filesystem #
+Since filesystem is based on different API on Windows and Unix, util wraps platform API and provide unified interface for App.
