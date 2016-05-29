@@ -1,1 +1,1 @@
-# matrix #
+This is a wrapper of Eigen::MatrixXd, which provides util matrix calculation ability.
