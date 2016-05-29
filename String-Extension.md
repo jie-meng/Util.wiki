@@ -1,1 +1,1 @@
-# string extension #
+Extensions of std::string.
