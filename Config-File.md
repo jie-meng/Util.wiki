@@ -1,5 +1,5 @@
 # Classes #
-## TextCfg ##
+### TextCfg ###
 
 Read and write cfg file.
 
