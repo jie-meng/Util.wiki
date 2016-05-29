@@ -1,1 +1,1 @@
-# unittest #
+This unittest is implemented as junit. Light-weight unittest framework provided.
