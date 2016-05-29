@@ -2,11 +2,11 @@ Since thread on Windows and Unix are based on platform API, util::thread provide
 
 # Classes #
 
-## Mutex ##
+### Mutex ###
 
 A wrapper of different platform mutex.
 
-## Synchronize ##
+### Synchronize ###
 
 RAII way to use mutex.
 
@@ -17,15 +17,15 @@ RAII way to use mutex.
 }
 ```
 
-## Lock ##
+### Lock ###
 
 A wrapper of platform semaphores.
 
-## MultiLock ##
+### MultiLock ###
 
 A wrapper of platform multi-semaphores.
 
-## Thread ##
+### Thread ###
 
 A wrapper of platform thread.
 
@@ -35,24 +35,24 @@ td.start();
 td.join();
 ```
 
-## WorkerThread ##
+### WorkerThread ###
 
 WorkerThread is implemented with Thread, extends WorkThread and override virtual method run().
 
-## MsgThread ##
+### MsgThread ###
 
 MsgThread is a message queuing thread. Start the thread and keep on queueMsg(MsgPtr pmsg), all messages would be executed in virtual method msgProc(MsgPtr pmsg), override it and implement your own message processing.
 
 # Functions #
 
-## sleep(size_t ms) ##
+### sleep(size_t ms) ###
 
 Sleep in seconds.
 
-## msleep(size_t ms) ##
+### msleep(size_t ms) ###
 
 Sleep in miliseconds.
 
-## getCurrentThreadId() ##
+### getCurrentThreadId() ###
 
 Get thread id of current thread.
