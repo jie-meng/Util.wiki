@@ -11,7 +11,7 @@ int main(int argc, char* argv[])
 }
 ```
 
-Run make.py, rename executable file Util to luaexec, then you got the luaexec interpreter. 
+Run make.py, rename executable file Util to luaexec, then you got luaexec interpreter. 
 
 ## API of luaexec ##
 
