@@ -6,7 +6,7 @@ This wiki is intended to provide detail technical explanation, and tutorials.
 
 ## Contents ##
 
-- [Base](Base)
+- [base](Base)
 - [any type](Any-Type)
 - [typeinfo](Typeinfo)
 - [lexicalcast](Lexicalcast)
