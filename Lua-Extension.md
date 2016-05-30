@@ -13,6 +13,8 @@ int main(int argc, char* argv[])
 
 Run make.py, rename executable file Util to luaexec, then you got luaexec interpreter. 
 
+Lua state cannot cross thread, so thread & process extensions are not recommend to use (sub-thread cannot access lua variables defined in main-thread). If you want to write async code, coroutine is a better choice.
+
 ## API of luaexec ##
 
 ### Lua standard ###
