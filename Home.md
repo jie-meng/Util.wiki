@@ -16,7 +16,6 @@ This wiki intend to provide detail technical explanation, and tutorials.
 - [thread](Thread)
 - [timer](Timer)
 - [csv](Csv)
-- [matrix](Matrix)
 - [process](Process)
 - [regex](Regex)
 - [trace](Trace)

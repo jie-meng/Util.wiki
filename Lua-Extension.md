@@ -199,9 +199,7 @@ file.writeBinaryFile(file, buf, size, [append = false]) -> boolean
 file.overwriteBinaryFile(file, buf, size, [streamoff = 0], [seekdir = 0]) -> boolean
 file.fileExtension(file) -> string
 file.fileBaseName(file) -> string
-file.fileRename(oldname, newname) -> boolean
 file.fileCopy(srcfile, destfile, [fail_if_exist = true]) -> boolean
-file.splitPathname(file) -> string (directory), string (file)
 file.setCurrentPath(path) -> boolean
 file.currentPath() -> string
 file.appPath() -> string
@@ -212,6 +210,8 @@ file.isPathFile(path) -> boolean
 file.isPathEmpty(path) -> boolean
 file.pathRemoveAll(path)
 file.pathRemove(path) -> boolean
+file.pathRename(oldname, newname) -> boolean
+file.splitPathname(file) -> string (directory), string (file)
 file.mkDir(path) -> boolean
 file.findFilesInDir(path, [ext = ""]) -> table
 file.findPathInDir(path) -> table
@@ -316,39 +316,6 @@ regex.search(re, s) -> boolean
 regex.getMatchedGroupCnt(re) -> number
 regex.getMatchedGroupByIndex(re, idx) -> string
 regex.getMatchedGroupByName(re, name) -> string
-
-```
-### matrix ###
-```
-matrix.create(row, col, [type = 0]) -> userdata (matrix object)
-matrix.destroy(m)
-matrix.clear()
-matrix.toString(m) -> string
-matrix.rows(m) -> number
-matrix.cols(m) -> number
-matrix.get(m, i, j) -> number
-matrix.set(m, i, j, v)
-matrix.setElements(m, ...) -> boolean
-matrix.empty(m) -> boolean 
-matrix.square(m) -> boolean
-matrix.elements(m) -> number
-matrix.rank(m) -> number
-matrix.determinant(m) -> number
-matrix.invertable(m) -> boolean 
-matrix.inverse(m) -> userdata (matrix object)
-matrix.transpose(m) -> userdata (matrix object)
-matrix.conjugate(m) -> userdata (matrix object)
-matrix.adjoint(m) -> userdata (matrix object)
-matrix.addScalar(m, s) -> userdata (matrix object)
-matrix.subtractScalar(m, s) -> userdata (matrix object)
-matrix.multiplyScalar(m, s) -> userdata (matrix object)
-matrix.divideScalar(m, s) -> userdata (matrix object)
-matrix.add(lhs, rhs) -> userdata (matrix object)
-matrix.subtract(lhs, rhs) -> userdata (matrix object)
-matrix.multiply(lhs, rhs) -> userdata (matrix object) 
-matrix.getRow(m, i) -> number, number, ...
-matrix.getCol(m, i)) -> number, number, ...
-matrix.clone(m) -> userdata (matrix object)
 
 ```
 ### thread (test) ###
