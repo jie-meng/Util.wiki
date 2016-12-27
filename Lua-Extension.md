@@ -48,25 +48,25 @@ debug.upvalueid(f, n)
 debug.upvaluejoin(f1, n1, f2, n2)
 dofile([filename])
 error(message [, level])
-file:close()
-file:flush()
-file:lines(...)
-file:read(...)
-file:seek([whence [, offset]])
-file:setvbuf(mode [, size])
-file:write(...)
 getmetatable(object)
 io.close([file])
 io.flush()
 io.input([file])
 io.lines([filename, ...])
-io.open(filename [, mode])
+io.open(filename [, mode]) -> LuaObject (file)
 io.output([file])
 io.popen(prog [, mode])
 io.read(...)
 io.tmpfile()
 io.type(obj)
 io.write(...)
+io.fileobj.close()
+io.fileobj:flush()
+io.fileobj.lines(...)
+io.fileobj.read(...)
+io.fileobj.seek([whence [, offset]])
+io.fileobj.setvbuf(mode [, size])
+io.fileobj.write(...)
 ipairs(t)
 load(chunk [, chunkname [, mode [, env]]])
 loadfile([filename [, mode [, env]]])
@@ -165,7 +165,6 @@ xpcall(f, msgh [, arg1, ...])
 ```
 ### basic & string extension ###
 ```
-run(file)
 sleep(s)
 msleep(ms)
 platformInfo() -> string
@@ -188,6 +187,7 @@ strEndWith(s, end, [case_sensitive = true]) -> boolean
 strJoin(t, del) -> string
 strSplit(s, del, [limit = 0]) -> table
 strSplitEx(s, del, start_flag, end_flag, [limit = 0]) -> table
+
 ```
 ### file ###
 ```
@@ -217,14 +217,11 @@ file.mkDir(path) -> boolean
 file.findFilesInDir(path, [ext = ""]) -> table
 file.findPathInDir(path) -> table
 file.findFilesInDirRecursively(path, [ext = ""]) -> table
+
 ```
 ### memory ###
 ```
-memory.create(size) -> userdata (memory object)
-memory.destroy(m)
-memory.size(m) -> number
-memory.clear(m)
-memory.buf(m) -> userdata
+memory.createMemory(size) ->  LuaObject (memory)
 memory.offset(p, offset) -> userdata
 memory.memset(p, v, len)
 memory.memcpy(pd, ps, len)
@@ -239,113 +236,122 @@ memory.getUInt8(p)
 memory.getUInt16(p)
 memory.getUInt32(p)
 memory.setBytes(p, ...)
+memory.memobj.destroy()
+memory.memobj.size() -> number
+memory.memobj.clear()
+memory.memobj.buf() -> userdata
+
 ```
 ### csv ###
 ```
-csv.create(file, [delimiter = ','], [enclosure = '"']) -> userdata (csv object)
-csv.destroy(c)
-csv.read(c, file) -> boolean
-csv.write(c, [file = ""]) -> boolean
-csv.empty(c) -> boolean
-csv.clear(c)
-csv.rows(c) -> number
-csv.cols(c) -> number
-csv.getCellValue(c, row, col) -> string
-csv.setCellValue(c, row, col, value) -> boolean
-csv.addRow(c, ...) -> boolean
+csv.create([file = ""], [delimiter = ','], [enclosure = '"']) -> LuaObject (csv)
+csv.csvobj.destroy()
+csv.csvobj.read(file) -> boolean
+csv.csvobj.write([file = ""]) -> boolean
+csv.csvobj.empty() -> boolean
+csv.csvobj.clear()
+csv.csvobj.rows() -> number
+csv.csvobj.cols() -> number
+csv.csvobj.getCellValue(row, col) -> string
+csv.csvobj.setCellValue(row, col, value) -> boolean
+csv.csvobj.addRow(...) -> boolean
+
 ```
 ### net ###
 ```
+net.createUdp([family = 1]) -> LuaObject (udp object)
+net.createTcp([family = 1]) -> LuaObject (tcp)
+net.createRaw([family = 1], protocol) -> LuaObject (raw-socket)
 net.ipArrayToStr(family, p, len) -> string
 net.ipStrToArray(family, s, p, len) -> userdata
 net.htons(uint16) -> number
 net.ntohs(uint16) -> number
 net.htonl(uint32) -> number
 net.ntohl(uint32) -> number
-net.udpCreate(family = 1) -> userdata (udp object)
-net.udpDestroy(udp)
-net.udpGetSocket(udp) -> number
-net.udpInit(udp) -> boolean
-net.udpIsOk(udp) -> boolean
-net.udpSetBlock(udp, block) -> number
-net.udpBind(udp, ip, port) -> boolean
-net.udpRecvFrom(udp) -> number, string (ip), number (port)
-net.udpSendTo(udp, [p, s], len, ip, port) -> number
-net.udpGetRecvBuf(udp) -> userdata
-net.udpClose(udp) -> boolean
-net.tcpCreate(family = 1) -> userdata (tcp object)
-net.tcpDestroy(tcp)
-net.tcpGetSocket(tcp) -> number
-net.tcpInit(tcp) -> boolean
-net.tcpIsOk(tcp) -> boolean
-net.tcpSetBlock(tcp, block) -> number
-net.tcpBind(tcp, ip, port) -> boolean
-net.tcpListen(tcp, n) -> boolean
-net.tcpAccept(tcp) -> number
-net.tcpConnect(tcp, ip, port) -> boolean
-net.tcpClientRecv(tcp) -> number
-net.tcpClientSend(tcp, [p, s], len) -> number
-net.tcpServerRecv(tcp, client_socket) -> number
-net.tcpServerSend(tcp, client_socket, [p, s], len) -> number
-net.tcpGetRecvBuf(tcp) -> userdata
-net.tcpClose(tcp) -> boolean
-net.rawCreate(family = 1, protocol) -> userdata (raw-socket object)
-net.rawDestroy(raw)
-net.rawGetSocket(raw) -> number
-net.rawInit(raw) -> boolean
-net.rawIsOk(raw) -> boolean
-net.rawSetBlock(raw, block) -> number
-net.rawBind(raw, ip, port) -> boolean
-net.rawRecvFrom(raw, buf, len) -> number, string (ip), number (port)
-net.rawSendTo(raw, [p, s], len, ip, port) -> number
-net.rawListen(raw, n) -> boolean
-net.rawAccept(raw) -> string (ip), number (port) 
-net.rawConnect(raw, ip, port) -> boolean
-net.rawRecv(raw, sock, buf, len) -> number
-net.rawSend(raw, sock, [p, s], len) -> number
-net.rawClose(raw) -> boolean
 net.closeSocket(socket) -> number
+net.udpobj.destroy()
+net.udpobj.getSocket() -> number
+net.udpobj.init() -> boolean
+net.udpobj.isOk() -> boolean
+net.udpobj.setBlock([block = true]) -> number
+net.udpobj.bind(ip, port) -> boolean
+net.udpobj.recvFrom() -> number, string (ip), number (port)
+net.udpobj.sendTo([p, s], len, ip, port) -> number
+net.udpobj.getRecvBuf() -> userdata
+net.udpobj.close() -> boolean
+net.tcpobj.destroy()
+net.tcpobj.getSocket() -> number
+net.tcpobj.init() -> boolean
+net.tcpobj.isOk() -> boolean
+net.tcpobj.setBlock([block = true]) -> number
+net.tcpobj.bind(ip, port) -> boolean
+net.tcpobj.listen(n) -> boolean
+net.tcpobj.accept() -> number
+net.tcpobj.connect(ip, port) -> boolean
+net.tcpobj.clientRecv() -> number
+net.tcpobj.clientSend([p, s], len) -> number
+net.tcpobj.serverRecv(client_socket) -> number
+net.tcpobj.serverSend(client_socket, [p, s], len) -> number
+net.tcpobj.getRecvBuf() -> userdata
+net.tcpobj.close() -> boolean
+net.rawobj.destroy()
+net.rawobj.getSocket() -> number
+net.rawobj.init() -> boolean
+net.rawobj.isOk() -> boolean
+net.rawobj.setBlock([block = true]) -> number
+net.rawobj.bind(ip, port) -> boolean
+net.rawobj.recvFrom(buf, len) -> number, string (ip), number (port)
+net.rawobj.sendTo([p, s], len, ip, port) -> number
+net.rawobj.listen(n) -> boolean
+net.rawobj.accept() -> string (ip), number (port) 
+net.rawobj.connect(ip, port) -> boolean
+net.rawobj.recv(sock, buf, len) -> number
+net.rawobj.send(sock, [p, s], len) -> number
+net.rawobj.close() -> boolean
 
 ```
 ### regex ###
 ```
-regex.create(re, [flag = 0]) -> userdata (regex object)
-regex.destroy(re)
-regex.compile(re, s)
-regex.match(re, s) -> boolean
-regex.search(re, s) -> boolean
-regex.getMatchedGroupCnt(re) -> number
-regex.getMatchedGroupByIndex(re, idx) -> string
-regex.getMatchedGroupByName(re, name) -> string
+regex.create(re, [flag = 0]) -> LuaObject (regex)
+regex.regexobj.destroy()
+regex.regexobj.compile(s)
+regex.regexobj.match(s) -> boolean
+regex.regexobj.search(s) -> boolean
+regex.regexobj.getMatchedGroupCnt() -> number
+regex.regexobj.getMatchedGroupByIndex(idx) -> string
+regex.regexobj.getMatchedGroupByName(name) -> string
 
 ```
 ### thread (test) ###
 ```
-thread.create(file, func, ...) -> userdata (thread object)
-thread.destroy(td)
-thread.start(td, [stack_size = 0]) -> boolean
-thread.join(td) -> boolean
-thread.kill(td)
-thread.mutexCreate() -> userdata (mutex object)
-thread.mutexDestroy(mtx)
-thread.mutexLock(mtx)
-thread.mutexUnlock(mtx)
-thread.lockCreate() -> userdata (lock object)
-thread.lockDestroy(lock)
-thread.lockWait(lock, [reset = true])
-thread.lockTimedWait(lock, [ms = 2000], [reset = true]) -> boolean
-thread.lockNotify(lock)
+thread.createThread(file, func, ...) -> LuaObject (thread)
+thread.createMutex() -> LuaObject (mutex)
+thread.createLock() -> LuaObject (lock)
+thread.getThreadId() -> number
+thread.sleep()
+thread.msleep()
+thread.threadobj.destroy()
+thread.threadobj.start([stack_size = 0]) -> boolean
+thread.threadobj.join()
+thread.threadobj.kill()
+thread.mutexobj.destroy()
+thread.mutexobj.lock()
+thread.mutexobj.unlock()
+thread.lockobj.destroy()
+thread.lockobj.wait([reset = true])
+thread.lockobj.timedWait([ms = 2000], [reset = true]) -> boolean
+thread.lockobj.notify()
 
 ```
 ### process (test) ###
 ```
-process.create() -> userdata (process object)
-process.destroy(ps)
-process.start(ps, cmdline, path, input, output, [file, func) -> boolean
-process.kill(ps)
-process.input(ps, str) -> boolean
+process.create() -> LuaObject (process)
 process.executeProcess(cmdline, path) -> number
 process.executeProcessAsyn(cmdline, path) -> boolean
+process.processobj.destroy()
+process.processobj.start(cmdline, path, input, output, file, func) -> boolean
+process.processobj.kill()
+process.processobj.input(str) -> boolean
 ```
 
 
