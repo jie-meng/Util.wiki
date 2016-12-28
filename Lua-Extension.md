@@ -242,6 +242,17 @@ memory.memobj.clear()
 memory.memobj.buf() -> userdata
 
 ```
+### cfg ###
+```
+cfg.createTextCfg([file = ''])
+cfg.textcfgobj.destroy()
+cfg.textcfgobj.getCfgFile()
+cfg.textcfgobj.load(file)
+cfg.textcfgobj.save([file = ''])
+cfg.textcfgobj.getValue(key, defaultValue)
+cfg.textcfgobj.setValue(key, value)
+
+```
 ### csv ###
 ```
 csv.create([file = ""], [delimiter = ','], [enclosure = '"']) -> LuaObject (csv)
