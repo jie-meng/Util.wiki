@@ -244,12 +244,12 @@ memory.memobj.buf() -> userdata
 ```
 ### cfg ###
 ```
-cfg.createTextCfg([file = ''])
+cfg.createTextCfg([file = '']) -> LuaObject (TextCfg)
 cfg.textcfgobj.destroy()
-cfg.textcfgobj.getCfgFile()
+cfg.textcfgobj.getCfgFile() -> string
 cfg.textcfgobj.load(file)
 cfg.textcfgobj.save([file = ''])
-cfg.textcfgobj.getValue(key, defaultValue)
+cfg.textcfgobj.getValue(key, defaultValue) -> string
 cfg.textcfgobj.setValue(key, value)
 
 ```
