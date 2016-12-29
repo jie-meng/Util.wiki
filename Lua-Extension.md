@@ -161,14 +161,11 @@ utf8.codes(s)
 utf8.len(s [, i [, j]])
 utf8.offset(s, n [, i])
 xpcall(f, msgh [, arg1, ...])
-
+```
 
 ### util platform ###
-
 ```
 util.platformInfo() -> string
-```
-
 ```
 ### util string ###
 ```
