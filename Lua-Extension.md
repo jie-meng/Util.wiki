@@ -222,10 +222,10 @@ util.findFilesInDirRecursively(path, [ext = ""]) -> table
 ### util memory ###
 ```
 util.newMemory(size) ->  LuaObject (Memory)
+util.strcpy(pd, [ps, string])
 util.memset(p, v, len)
 util.memcpy(pd, ps, len)
 util.memmove(pd, ps, len)
-util.strcpy(pd, [ps, string])
 util.memOffset(p, offset) -> userdata
 util.memContent(p, len) -> string
 util.memToString(p) -> string
