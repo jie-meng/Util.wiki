@@ -252,7 +252,7 @@ util.textcfgobj.getValue(key, defaultValue) -> string
 util.textcfgobj.setValue(key, value)
 
 ```
-### csv ###
+### util csv ###
 ```
 util.newCsv([file = ""], [delimiter = ','], [enclosure = '"']) -> LuaObject (Csv)
 util.csvobj.delete()
