@@ -336,6 +336,7 @@ util.msleep(ms)
 ```
 
 ### util cmdline ###
+```
 util.newCmdLineParser([is_case_sensitive=false], [params_del=' -'], [key_value_del=' '], [value_start_flag='"'],[value_end_flag='"'], [param_format_word=true]) -> LuaObject (CmdLineParser)
 util.newCmdLineMaker([is_case_sensitive = false], [params_del = ' -'], [key_value_del = ' ']) -> LuaObject (CmdLineMaker)
 util.cmdlineparserobj.delete()
@@ -356,7 +357,4 @@ util.cmdlinemakerobj.getCmdLine() -> string
 util.cmdlinemakerobj.removeKey(key)
 util.cmdlinemakerobj.addKeyValue(key, value)
 util.cmdlinemakerobj.sort(key1, key2, ...)
-
-
-
-
+```
